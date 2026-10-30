@@ -234,7 +234,7 @@
                             </p>
 
                             <p class="text-black font-black mt-2">
-                                {{ number_format($job->salary) }}$
+                                {{ number_format($job->salary) }}EGP
                             </p>
 
                             <div class="flex items-center justify-between mt-4">

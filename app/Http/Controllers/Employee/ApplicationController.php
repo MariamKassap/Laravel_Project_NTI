@@ -86,8 +86,6 @@ class ApplicationController extends Controller
         }
 
         // | Create Application
-
-
         Application::create([
             'user_id' => $employeeId,
             'job_id' => $job->id,

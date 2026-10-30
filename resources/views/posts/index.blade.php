@@ -23,8 +23,8 @@
                     <span class="posts-hero-badge inline-flex items-center px-2.5 py-1 rounded-md text-xs font-black tracking-widest border border-black bg-blue-200 text-black shadow-[1px_1px_0px_0px_#000000]">COMMUNITY FEED</span>
                     <h1 class="posts-title text-3xl font-black text-black tracking-tight mt-3">All Posts</h1>
                     <p class="posts-subtitle text-sm font-bold text-slate-600 mt-1 max-w-lg">
-                       Share your thoughts, ideas, and opportunities with the community. 
-                         
+                        Share your thoughts, ideas, and opportunities with the community.
+
                     </p>
                 </div>
 
@@ -50,9 +50,16 @@
 
                     {{-- Post Header --}}
                     <div class="post-header flex items-start gap-3 mb-4">
-
-                        <div class="post-avatar w-10 h-10 shrink-0 rounded-full bg-blue-200 border-2 border-black shadow-[2px_2px_0px_0px_#000000] flex items-center justify-center font-black text-black text-sm">
+                        <div class="post-avatar w-10 h-10 shrink-0 rounded-full bg-blue-200 border-2 border-black shadow-[2px_2px_0px_0px_#000000] flex items-center justify-center font-black text-black text-sm overflow-hidden">
+                            @if($post->user && $post->user->image)
+                            <img
+                                src="{{ asset('storage/' . $post->user->image) }}"
+                                alt="{{ $post->user->name }}"
+                                class="w-full h-full object-cover bject-center">
+                            @else
                             {{ strtoupper(substr($post->user->name, 0, 1)) }}
+
+                            @endif
                         </div>
 
                         <div class="post-header-info flex-1 min-w-0">
@@ -279,8 +286,15 @@
 
                             <div class="comment flex gap-2.5 py-2 border-b-2 border-black/5 last:border-0">
 
-                                <div class="comment-avatar w-8 h-8 shrink-0 rounded-full bg-blue-200 border-2 border-black flex items-center justify-center font-black text-xs text-black">
+                                <div class="comment-avatar w-8 h-8 shrink-0 rounded-full bg-blue-200 border-2 border-black flex items-center justify-center font-black text-xs text-black overflow-hidden">
+                                    @if($comment->user && $comment->user->image)
+                                    <img
+                                        src="{{ asset('storage/' . $comment->user->image) }}"
+                                        alt="{{ $comment->user->name }}"
+                                        class="w-full h-full object-cover">
+                                    @else
                                     {{ strtoupper(substr($comment->user->name, 0, 1)) }}
+                                    @endif
                                 </div>
 
                                 <div class="comment-body flex-1 min-w-0">
@@ -340,9 +354,17 @@
                             @csrf
 
                             <div class="comment-input-wrapper flex-1 flex items-center gap-2 bg-white border-2 border-black rounded-full px-2 py-1 shadow-[2px_2px_0px_0px_#000000] focus-within:ring-0">
-                                <div class="comment-avatar comment-avatar-sm w-7 h-7 shrink-0 rounded-full bg-blue-200 border-2 border-black flex items-center justify-center font-black text-xs text-black">
+                                <div class="comment-avatar comment-avatar-sm w-7 h-7 shrink-0 rounded-full bg-blue-200 border-2 border-black flex items-center justify-center font-black text-xs text-black overflow-hidden">
+                                    @if(auth()->user() && auth()->user()->image)
+                                    <img
+                                        src="{{ asset('storage/' . auth()->user()->image) }}"
+                                        alt="{{ auth()->user()->name }}"
+                                        class="w-full h-full object-cover">
+                                    @else
                                     {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+                                    @endif
                                 </div>
+
                                 <input
                                     type="text"
                                     name="content"

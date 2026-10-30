@@ -19,9 +19,20 @@
         @forelse($applications as $app)
         <div class="bg-white border-2 border-black rounded-xl p-5 flex items-center justify-between shadow-[2px_2px_0px_0px_#000000] hover:translate-y-[-1px] hover:shadow-[3px_3px_0px_0px_#000000] transition">
             <div class="flex items-center gap-4">
-                <div class="w-12 h-12 bg-white border-2 border-black rounded-full flex items-center justify-center font-black text-black text-lg shadow-[2px_2px_0px_0px_#000000]">
-                    {{ substr($app->employee->name, 0, 1) }}
+
+                <div class="w-12 h-12 bg-white border-2 border-black rounded-full flex items-center justify-center font-black text-black text-lg shadow-[2px_2px_0px_0px_#000000] overflow-hidden flex-shrink-0">
+
+                    @if ($app->employee && $app->employee->image)
+                    <img
+                        src="{{ asset('storage/' . $app->employee->image) }}"
+                        alt="{{ $app->employee->name }}"
+                        class="w-full h-full object-cover">
+                    @else
+                    {{ strtoupper(substr($app->employee->name ?? 'U', 0, 1)) }}
+                    @endif
+
                 </div>
+
                 <div>
                     <div class="flex items-center gap-3">
                         <span class="font-bold text-black">{{ $app->employee->name }}</span>
@@ -37,6 +48,9 @@
                             </select>
                         </form>
                     </div>
+
+
+
                     <div class="text-xs font-bold text-slate-600 mt-1">
                         Applied for <span class="font-black text-black">{{ $app->job->title }}</span> • {{ $app->created_at->diffForHumans() }}
                     </div>
@@ -57,5 +71,9 @@
     <div>
         {{ $applications->links() }}
     </div>
+
+
+
+
 </div>
 @endsection

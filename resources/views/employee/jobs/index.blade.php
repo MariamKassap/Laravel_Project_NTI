@@ -70,7 +70,7 @@
                     </p>
 
                     <p class="text-black font-black mt-2">
-                        {{ number_format($job->salary) }}$
+                        {{ number_format($job->salary) }} EGP
                     </p>
 
                     @if($job->deadline)
