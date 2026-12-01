@@ -1,0 +1,31 @@
+services:
+    app:
+        build: .
+        image: mariamkassap/job-portal-cloud-section:1.0
+        volumes:
+            - ./:/var/www
+        depends_on:
+            - database
+
+    webserver:
+        image: nginx:alpine
+        ports:
+            - "8000:80"
+        volumes:
+            - ./:/var/www
+            - ./docker/nginx/conf.d:/etc/nginx/conf.d
+        depends_on:
+            - app
+
+    database:
+        image: mysql:8.0
+        environment:
+            MYSQL_DATABASE: job_portal_nti
+            MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+        ports:
+            - "3307:3306"
+        volumes:
+            - db-data:/var/lib/mysql
+
+volumes:
+    db-data:
